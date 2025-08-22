@@ -1,0 +1,93 @@
+/* Fuente elegante */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;500&display=swap');
+
+body {
+    margin: 0;
+    background-color: #0e0e0e;
+    color: #e0e0e0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+header {
+    padding: 20px 40px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #c9b27d; /* dorado sobrio */
+    letter-spacing: 2px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 3rem;
+    letter-spacing: 0.25em;
+    color: #c9b27d;
+    cursor: default;
+    user-select: none;
+    animation: pulse 3s ease-in-out infinite;
+    /* opcional margen para separar del header si quieres */
+    margin-bottom: 20px;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        text-shadow:
+          0 0 8px #c9b27d99,
+          0 0 20px #c9b27dcc;
+        transform: scale(1);
+    }
+    50% {
+        text-shadow:
+          0 0 20px #c9b27dff,
+          0 0 40px #c9b27dff;
+        transform: scale(1.08);
+    }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 60px);
+    text-align: center;
+    padding: 0 20px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    max-width: 700px;
+    line-height: 1.4;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #b0b0b0;
+    max-width: 600px;
+    line-height: 1.5;
+}
+
+.cta {
+    margin-top: 40px;
+}
+
+button {
+    background-color: transparent;
+    border: 1.5px solid #c9b27d;
+    color: #c9b27d;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #c9b27d;
+    color: #0e0e0e;
+}

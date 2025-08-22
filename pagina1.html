@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENTER SECRET - Registro de Usuario</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap');
+
+    /* Reset y base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #1a1a1a, #2f0000);
+      color: #eee;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(0,0,0,0.7);
+      text-align: center;
+      padding: 60px 20px 40px;
+      box-shadow: 0 4px 15px rgba(224, 62, 54, 0.8);
+      border-bottom: 1px solid #640000;
+      position: relative;
+      z-index: 10;
+    }
+    .logo {
+      width: 180px;
+      animation: pulseZoom 5s ease-in-out infinite;
+      margin: 0 auto 25px;
+      display: block;
+      filter: drop-shadow(0 0 8px #e03e36);
+      border-radius: 12px;
+      transition: filter 0.3s ease;
+    }
+    .logo:hover {
+      filter: drop-shadow(0 0 15px #ff5858);
+      cursor: pointer;
+    }
+
+    @keyframes pulseZoom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 3.8rem;
+      margin: 0 0 8px;
+      letter-spacing: 8px;
+      color: #ff4c4c;
+      user-select: none;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px #ff4c4c;
+    }
+    header p.subtitle {
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #d19999;
+      margin: 0 0 35px;
+      user-select: none;
+      font-weight: 500;
+      letter-spacing: 1.3px;
+    }
+
+    /* NAVEGACION */
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      max-width: 450px;
+    }
+    nav a {
+      color: #ff6f6f;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.15rem;
+      padding: 8px 15px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 0 6px transparent;
+    }
+    nav a:hover, nav a:focus {
+      background-color: #ff4c4c;
+      color: #fff;
+      box-shadow: 0 0 10px #ff4c4c;
+      outline: none;
+    }
+
+    /* MAIN CONTENIDO */
+    main {
+      flex-grow: 1;
+      max-width: 500px;
+      margin: 50px auto 70px;
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(255, 76, 76, 0.3);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 30px 25px;
+    }
+
+    form label {
+      font-weight: 600;
+      color: #ffbaba;
+      user-select: none;
+      font-size: 1.1rem;
+    }
+
+    form input, form select, form textarea {
+      padding: 12px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #2b0b0b;
+      color: #f5dcdc;
+      box-shadow: inset 0 0 6px #ff4c4caa;
+      transition: box-shadow 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    form input:focus, form select:focus, form textarea:focus {
+      outline: none;
+      box-shadow: 0 0 12px #ff4c4ccc;
+      background: #3d1515;
+      color: #fff;
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button[type="submit"] {
+      background-color: #ff4c4c;
+      color: #fff;
+      padding: 15px 0;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 18px #ff4c4ccc;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    button[type="submit"]:hover, button[type="submit"]:focus {
+      background-color: #ff6f6f;
+      box-shadow: 0 0 30px #ff6f6fcc;
+      outline: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #2b0b0b;
+      color: #f9dcdc;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.9rem;
+      user-select: none;
+      border-top: 1px solid #ff4c4c;
+    }
+    footer a {
+      color: #ff9090;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    footer a:hover, footer a:focus {
+      color: #fff;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      main {
+        margin: 30px 15px 50px;
+        max-width: 100%;
+      }
+      header h1 {
+        font-size: 2.8rem;
+        letter-spacing: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="img/Secreto.png" alt="Logo Secreto" class="logo" />
+    <h1>ENTER SECRET</h1>
+    <p class="subtitle">Regístrate para comenzar a conectar</p>
+    <nav>
+      <ul>
+        <li><a href="index.html" tabindex="0">Inicio</a></li>
+        <li><a href="registro.html" tabindex="0">Registro</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <form id="registro-form" novalidate>
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name" />
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" placeholder="ejemplo@mail.com" required autocomplete="email" />
+
+      <label for="edad">Edad</label>
+      <input type="number" id="edad" name="edad" min="13" max="120" placeholder="Tu edad" required />
+
+      <label for="genero">Género</label>
+      <select id="genero" name="genero" required>
+        <option value="" disabled selected>Selecciona tu género</option>
+        <option value="femenino">Femenino</option>
+        <option value="masculino">Masculino</option>
+        <option value="otro">Otro</option>
+        <option value="prefiero-no-decirlo">Prefiero no decirlo</option>
+      </select>
+
+      <label for="descripcion">Cuéntanos un poco sobre ti</label>
+      <textarea id="descripcion" name="descripcion" placeholder="Tus gustos, intereses o lo que quieras compartir..." ></textarea>
+
+      <button type="submit">Enviar registro</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>Creado por Juan Tabares</p>
+    <p>
+      <a href="mailto:juantha99@gmail.com">✉️ Contacto</a> |
+      <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">🌐 Google</a>
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById('registro-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Validación simple
+      const nombre = this.nombre.value.trim();
+      const email = this.email.value.trim();
+      const edad = this.edad.value;
+      const genero = this.genero.value;
+
+      if (!nombre || !email || !edad || !genero) {
+        alert('Por favor completa todos los campos requeridos.');
+        return;
+      }
+
+      alert(`Gracias por registrarte, ${nombre}!`);
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

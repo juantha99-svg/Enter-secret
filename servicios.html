@@ -1,0 +1,166 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENTER SECRET - Servicios</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap');
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #1a1a1a, #2f0000);
+      color: #eee;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(0,0,0,0.7);
+      text-align: center;
+      padding: 60px 20px 40px;
+      box-shadow: 0 4px 15px rgba(224, 62, 54, 0.8);
+      border-bottom: 1px solid #640000;
+    }
+    .logo {
+      width: 160px;
+      animation: pulseZoom 5s ease-in-out infinite;
+      margin: 0 auto 20px;
+      display: block;
+      filter: drop-shadow(0 0 8px #e03e36);
+      border-radius: 12px;
+    }
+    @keyframes pulseZoom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 3.2rem;
+      margin: 0 0 8px;
+      letter-spacing: 6px;
+      color: #ff4c4c;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px #ff4c4c;
+    }
+    header p.subtitle {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #d19999;
+      margin: 0 0 35px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 0;
+      margin: 0;
+    }
+    nav a {
+      color: #ff6f6f;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 8px 15px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #ff4c4c;
+      color: #fff;
+    }
+
+    main {
+      flex-grow: 1;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    .servicios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #ff4c4c44;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(255, 76, 76, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(255, 76, 76, 0.4);
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #ff6f6f;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background-color: #2b0b0b;
+      color: #f9dcdc;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.9rem;
+      border-top: 1px solid #ff4c4c;
+    }
+    footer a {
+      color: #ff9090;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="img/Secreto.png" alt="Logo Secreto" class="logo" />
+    <h1>ENTER SECRET</h1>
+    <p class="subtitle">Nuestros servicios exclusivos</p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="pagina1.html">Registro</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2 style="text-align:center; margin-bottom:30px;">Lo que ofrecemos</h2>
+    <div class="servicios">
+      <div class="card">
+        <h2>Conexiones Afines</h2>
+        <p>Un sistema que te ayuda a encontrar personas con intereses y gustos similares para que nunca te sientas fuera de lugar.</p>
+      </div>
+      <div class="card">
+        <h2>Privacidad Garantizada</h2>
+        <p>Sabemos lo importante que es la discreción. Tu información y tus interacciones están protegidas con la más alta seguridad.</p>
+      </div>
+      <div class="card">
+        <h2>Experiencia Personalizada</h2>
+        <p>Creamos un ambiente íntimo y elegante, para que cada interacción sea significativa y auténtica.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Creado por Juan Tabares
+    </p>
+    <p>
+      <a href="mailto:juantha99@gmail.com">✉️ Contacto</a> |
+      <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">🌐 Google</a>
+    </p>
+  </footer>
+</body>
+</html>

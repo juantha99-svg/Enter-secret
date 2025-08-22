@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENTER SECRET - Conoce personas con gustos similares</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap');
+
+    /* Reset y base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #1a1a1a, #2f0000);
+      color: #eee;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(0,0,0,0.7);
+      text-align: center;
+      padding: 60px 20px 40px;
+      box-shadow: 0 4px 15px rgba(224, 62, 54, 0.8);
+      border-bottom: 1px solid #640000;
+      position: relative;
+      z-index: 10;
+    }
+    .logo {
+      width: 180px;
+      animation: pulseZoom 5s ease-in-out infinite;
+      margin: 0 auto 25px;
+      display: block;
+      filter: drop-shadow(0 0 8px #e03e36);
+      border-radius: 12px;
+      transition: filter 0.3s ease;
+    }
+    .logo:hover {
+      filter: drop-shadow(0 0 15px #ff5858);
+      cursor: pointer;
+    }
+
+    @keyframes pulseZoom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 3.8rem;
+      margin: 0 0 8px;
+      letter-spacing: 8px;
+      color: #ff4c4c;
+      user-select: none;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px #ff4c4c;
+    }
+    header p.subtitle {
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #d19999;
+      margin: 0 0 35px;
+      user-select: none;
+      font-weight: 500;
+      letter-spacing: 1.3px;
+    }
+
+    /* NAVEGACION */
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      max-width: 450px;
+    }
+    nav a {
+      color: #ff6f6f;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.15rem;
+      padding: 8px 15px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 0 6px transparent;
+    }
+    nav a:hover, nav a:focus {
+      background-color: #ff4c4c;
+      color: #fff;
+      box-shadow: 0 0 10px #ff4c4c;
+      outline: none;
+    }
+
+    /* MAIN CONTENIDO */
+    main {
+      flex-grow: 1;
+      max-width: 900px;
+      margin: 50px auto 70px;
+      padding: 0 20px;
+    }
+
+    section.intro p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      color: #f0e8e8;
+      font-weight: 500;
+      text-align: center;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      user-select: text;
+      line-height: 1.65;
+    }
+
+    section.psychology {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 35px 30px;
+      box-shadow: 0 8px 30px rgba(255, 76, 76, 0.2);
+      color: #f8f4f4;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      margin-bottom: 50px;
+      font-family: 'Montserrat', sans-serif;
+      user-select: text;
+    }
+    section.psychology h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #ff5858;
+      font-size: 2rem;
+      margin-bottom: 22px;
+      user-select: none;
+      text-shadow: 0 0 7px #ff6f6f;
+    }
+    section.psychology p {
+      margin-bottom: 1.4rem;
+    }
+
+    /* BENEFICIOS */
+    section.benefits {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    button {
+      background-color: #ff4c4c;
+      border: none;
+      color: #fff;
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff4c4c88;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 30px;
+      user-select: none;
+    }
+    button:hover, button:focus {
+      background-color: #ff6f6f;
+      box-shadow: 0 0 25px #ff6f6fcc;
+      outline: none;
+    }
+    ul#lista-beneficios {
+      list-style: none;
+      padding-left: 0;
+      color: #ffbaba;
+      font-weight: 600;
+      font-size: 1.2rem;
+      text-align: left;
+      max-width: 350px;
+      margin: 0 auto;
+      user-select: text;
+    }
+    ul#lista-beneficios li {
+      margin-bottom: 18px;
+      padding-left: 15px;
+      position: relative;
+    }
+    ul#lista-beneficios li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #ff4c4c;
+      font-weight: 900;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #2b0b0b;
+      color: #f9dcdc;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.9rem;
+      user-select: none;
+      border-top: 1px solid #ff4c4c;
+    }
+    footer a {
+      color: #ff9090;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    footer a:hover, footer a:focus {
+      color: #fff;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 650px) {
+      header h1 {
+        font-size: 2.6rem;
+        letter-spacing: 3.5px;
+      }
+      section.psychology {
+        font-size: 1rem;
+        padding: 25px 20px;
+      }
+      button {
+        width: 90%;
+        font-size: 1rem;
+      }
+      nav ul {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="img/Secreto.png" alt="Logo Secreto" class="logo" />
+    <h1>ENTER SECRET</h1>
+    <p class="subtitle">es una página para conocer personas con gustos similares</p>
+    <nav>
+      <ul>
+        <li><a href="index.html" tabindex="0">Inicio</a></li>
+        <li><a href="pagina1.html" tabindex="0">Registro</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>Bienvenido a Enter Secret, donde la conexión verdadera comienza con respeto y entendimiento profundo de tu mundo interior.</p>
+    </section>
+
+    <section class="psychology">
+      <h2>La Introversión desde la Psicología</h2>
+      <p>La introversión no es simplemente timidez o aislamiento social, sino una característica de la personalidad donde se prefieren ambientes tranquilos y relaciones profundas por encima de la multitud y lo superficial.</p>
+      <p>Investigaciones muestran que las personas introvertidas procesan la información con mayor profundidad y necesitan momentos de soledad para recargar energías.</p>
+      <p>Su sensibilidad a estímulos externos las lleva a buscar espacios íntimos y sobrios, valorando conexiones auténticas y significativas.</p>
+      <p>Si te reconoces en esta forma de ser, Enter Secret es el espacio para encontrar personas que valoran la profundidad y la conexión genuina.</p>
+    </section>
+
+    <section class="benefits">
+      <button onclick="toggleBeneficios()" aria-expanded="false" aria-controls="lista-beneficios">Mostrar/Ocultar beneficios</button>
+      <ul id="lista-beneficios" hidden>
+        <li>Encuentra personas afines a ti</li>
+        <li>Ambiente respetuoso y seguro</li>
+        <li>Conexiones profundas y auténticas</li>
+        <li>Crece personalmente a través del diálogo</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Creado por Juan Tabares</p>
+    <p>
+      <a href="mailto:juantha99@gmail.com">✉️ Contacto</a> |
+      <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">🌐 Google</a>
+    </p>
+  </footer>
+
+  <script>
+    function toggleBeneficios() {
+      const btn = document.querySelector('button[aria-controls="lista-beneficios"]');
+      const lista = document.getElementById('lista-beneficios');
+      if (lista.hasAttribute('hidden')) {
+        lista.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        lista.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
+
